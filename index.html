@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RN Insurance</title>
+<meta name="claude:search" content="One-page website for RN Insurance, an insurance consulting business in Lebanon. Shows medical, travel, property and motor insurance, contact details and a button that opens a WhatsApp quote request. Black and gold look, English and Arabic with a language toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one dark column, gold used only for the logo, headings and the main buttons. */
+:root{
+  --bg:#0b0a08;
+  --bg2:#14110b;
+  --ink:#f3ecdc;
+  --muted:#b3a98f;
+  --gold:#d4a73c;
+  --gold2:#f0d27a;
+  --line:#2c2516;
+  --display:"Cormorant Garamond","Cairo",Georgia,serif;
+  --body:"Manrope","Cairo",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;font-size:16px}
+[dir="rtl"] body{font-family:"Cairo","Manrope",system-ui,sans-serif}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3{font-family:"Cairo",serif;line-height:1.35}
+h1,h2,h3{text-transform:capitalize}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--gold);cursor:pointer;font:inherit;font-weight:700}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405}
+.btn.line{background:transparent;color:var(--gold2)}
+.btn:focus-visible,.lang button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+<style>
+header{position:sticky;top:0;z-index:5;background:rgba(11,10,8,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:58px;height:auto;flex:none}
+.brand b{font-family:var(--display);font-size:32px;letter-spacing:.04em;color:var(--gold2)}
+.lang{display:flex;border:1px solid var(--gold);border-radius:999px;overflow:hidden}
+.lang button{background:transparent;color:var(--gold2);border:0;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#1a1405}
+</style>
+<div class="wrap">
+  <a class="brand" href="#top" aria-label="RN Insurance">
+    <img src="logo.png" alt="" width="284" height="321">
+    <b>RN Insurance</b>
+  </a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="l-en" aria-pressed="true">EN</button>
+    <button type="button" id="l-ar" aria-pressed="false">عربي</button>
+  </div>
+</div>
+</header>
+
+<main id="top">
+
+<section>
+<style>
+.hero{position:relative;overflow:hidden;padding:56px 0 48px;background:radial-gradient(900px 420px at 50% -10%,rgba(42,33,16,.85) 0%,rgba(11,10,8,0) 70%)}
+.hero .wrap{position:relative;z-index:2}
+.hero{min-height:560px}
+.hero .bg{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(600px,100%);height:100%;z-index:0;object-fit:cover;object-position:50% 30%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 40%);mask-image:linear-gradient(to right,transparent 0,#000 40%)}
+[dir="rtl"] .hero .bg{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 40%);mask-image:linear-gradient(to left,transparent 0,#000 40%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to right,rgba(11,10,8,.6) 0%,rgba(11,10,8,.5) 30%,rgba(11,10,8,0) 55%)}
+[dir="rtl"] .hero::after{background:linear-gradient(to left,rgba(11,10,8,.6) 0%,rgba(11,10,8,.5) 30%,rgba(11,10,8,0) 55%)}
+@media (max-width:700px){.hero{min-height:0}.hero .bg,[dir="rtl"] .hero .bg{opacity:.45;width:100%;-webkit-mask-image:none;mask-image:none}.hero::after{background:linear-gradient(to bottom,rgba(11,10,8,.55),rgba(11,10,8,.8))}[dir="rtl"] .hero::after{background:linear-gradient(to bottom,rgba(11,10,8,.55),rgba(11,10,8,.8))}}
+@media (min-width:701px){.hero{min-height:840px;display:flex;align-items:flex-start;padding-top:70px}.hero .wrap{width:100%}.hero .bg{inset-inline-end:max(0px,calc((100% - 1200px)/2))}.hero .bg{width:min(640px,100%);object-fit:contain;object-position:right center;-webkit-mask-image:linear-gradient(to right,transparent 8%,#000 21%);mask-image:linear-gradient(to right,transparent 8%,#000 21%)}[dir="rtl"] .hero .bg{-webkit-mask-image:linear-gradient(to left,transparent 8%,#000 21%);mask-image:linear-gradient(to left,transparent 8%,#000 21%);object-position:left center}.hero::after{background:linear-gradient(to right,rgba(11,10,8,.6) 0%,rgba(11,10,8,.4) 30%,rgba(11,10,8,0) 50%)}}
+@media (max-width:700px){.hero{display:flex;flex-direction:column;padding-bottom:0}.hero .bg,[dir="rtl"] .hero .bg{position:static;order:2;display:block;width:100%;max-width:460px;height:auto;margin:18px auto 0;opacity:1;object-fit:contain;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%)}.hero::after,[dir="rtl"] .hero::after{display:none}}
+.hero h1{text-transform:capitalize;font-size:clamp(38px,8vw,68px);color:var(--gold2);max-width:15ch}
+.hero p.lead{margin-top:18px;max-width:52ch;color:var(--ink);font-size:18px}
+.hero .cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.hero .cta .btn{padding:18px 32px;font-size:19px;min-width:270px;max-width:100%}
+.hero .num{margin-top:14px;color:var(--muted);font-size:15px}
+.hero .num b{color:var(--ink);direction:ltr;unicode-bidi:embed}
+</style>
+<div class="hero"><img class='bg' src='hero.jpg' alt='' width='569' height='775'><div class="wrap">
+  <h1 data-ar="مستشارك الموثوق للتأمين في لبنان">Your trusted insurance consultant in Lebanon</h1>
+  <p class="lead" data-ar="تساعدك RN Insurance على اختيار التأمين المناسب لك ولعائلتك ولشركتك: صحي، حياة، سفر، ممتلكات، سيارات، مغتربين وإصابات عمل.">RN Insurance helps you choose the right insurance for you, your family and your company: medical, life, travel, property, motor, expat and workmen's compensation.</p>
+  <div class="cta">
+    <a class="btn line" id="wa-hero" href="https://wa.me/96181789761" target="_blank" rel="noopener" data-ar="تواصل عبر واتساب">Message on WhatsApp</a>
+    <a class="btn line" href="tel:+96181789761" data-ar="اتصل الآن">Call now</a>
+  </div>
+</div></div>
+</section>
+
+<section id="services">
+<style>
+.sec{padding:56px 0}
+#services .sec{padding-top:8px}
+.hero{padding-bottom:12px}
+.sec h2{font-size:clamp(30px,5vw,44px);color:var(--gold2);margin-bottom:8px}
+.sec .sub{color:var(--muted);max-width:56ch;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,rgba(20,17,11,.78),rgba(11,10,8,.78));border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:26px;color:var(--gold2);margin-bottom:8px}
+.card p{color:var(--ink);opacity:.9;font-size:15px}
+.card .bar{width:36px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:14px}
+</style>
+<div class="sec"><div class="wrap">
+  <h2 data-ar="أنواع التأمين">Insurance we advise on</h2>
+  <p class="sub" data-ar="اختر النوع الذي يهمك وراسلني، وسأشرح لك الخيارات المتاحة.">Pick the type you need and message me. I will explain the options available to you.</p>
+  <div class="grid">
+    <div class="card"><div class="bar"></div><h3 data-ar="التأمين الصحي">Medical</h3><p data-ar="تغطية الاستشفاء والعيادات للأفراد والعائلات وموظفي الشركات.">Hospital and outpatient cover for individuals, families and company staff.</p><a class='more' href='#medical' data-ar='عرض الباقات A وB وS'>See plans A, B and S</a></div>
+    <div class="card"><div class="bar"></div><h3 data-ar="تأمين السفر">Travel</h3><p data-ar="تغطية الحالات الطبية الطارئة ومشاكل الرحلة أثناء وجودك خارج لبنان.">Cover for medical emergencies and trip problems while you are abroad.</p><a class='more' href='#travel' data-ar='عرض منافع السفر'>See Travel benefits</a></div>
+    <div class="card"><div class="bar"></div><h3 data-ar="تأمين الممتلكات">Property</h3><p data-ar="حماية منزلك أو محلك أو مكتبك ومحتوياته.">Protection for your home, shop or office and what is inside.</p></div>
+    <div class="card"><div class="bar"></div><h3 data-ar="تأمين السيارات">Motor</h3><p data-ar="تغطية سيارتك ضد الحوادث والأضرار والمسؤولية تجاه الغير.">Cover for your car against accidents, damage and liability to others.</p><a class='more' href='#motor' data-ar='عرض باقات السيارات'>See Motor plans</a></div>
+    <div class="card"><div class="bar"></div><h3 data-ar="تأمين الحياة">Life</h3><p data-ar="حماية مالية لعائلتك ولمستقبلك.">Financial protection for your family and your future.</p></div>
+    <div class="card"><div class="bar"></div><h3 data-ar="تأمين المغتربين">Expat</h3><p data-ar="تغطية طبية وحوادث للعمال الأجانب والمؤقتين في لبنان.">Medical and accident cover for foreign and temporary workers in Lebanon.</p><a class='more' href='#expat' data-ar='عرض باقات المغتربين'>See Expat plans</a></div>
+    <div class="card"><div class="bar"></div><h3 data-ar="تأمين إصابات العمل">Workmen</h3><p data-ar="تغطية موظفيك عن الإصابات والحوادث التي تحدث أثناء العمل.">Cover for your employees against injuries and accidents at work.</p></div>
+    <div class="card"><div class="bar"></div><h3 data-ar="مسؤولية المدارس">School liability</h3><p data-ar="حماية للمدارس والموظفين والطلاب والزوّار من المسؤولية والأضرار.">Protection for schools, staff, students and visitors against liability and damage.</p></div>
+    <div class="card"><div class="bar"></div><h3 data-ar="البضائع البحرية">Marine cargo</h3><p data-ar="أمّن شحناتك المستوردة والمصدّرة من الميناء إلى الوجهة.">Secure your imports and exports from port to destination.</p></div>
+  </div>
+</div></div>
+</section>
+
+<section>
+<style>
+.why{background:transparent}
+
+.form{background:rgba(20,17,11,.82);border:1px solid var(--line);border-radius:18px;padding:24px;max-width:560px;display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-weight:700;font-size:14px;color:var(--muted)}
+.form input,.form select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;font-weight:400;width:100%}
+.form .btn{width:100%}
+.hint{font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.stats div{border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;background:rgba(20,17,11,.7)}
+.stats b{display:block;font-family:var(--display);font-size:28px;color:var(--gold2);line-height:1.1}
+.stats span{font-size:13px;color:var(--muted)}
+.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:14px;align-items:center}
+.steps li b{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-size:15px}
+.why .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.why .colR .form{max-width:none}
+.why .colR h2{margin-bottom:8px}
+@media(max-width:820px){.why .two{grid-template-columns:1fr}}
+.contact .wrap{text-align:center}
+.contact .sub{margin-left:auto;margin-right:auto}
+.contact .list{margin:0 auto;text-align:start;max-width:420px}
+
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(logo.png) center/min(620px,86vw) no-repeat;opacity:.2;pointer-events:none}
+.why ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;max-width:640px}
+.why li{display:flex;gap:14px;align-items:flex-start;font-size:17px}
+.why li i{flex:none;width:10px;height:10px;margin-top:9px;border-radius:50%;background:var(--gold)}
+.area{margin-top:26px;color:var(--muted);max-width:60ch}
+</style>
+<div class="sec why"><div class="wrap two"><div class="colL" id="whycol">
+  <h2 data-ar="لماذا RN Insurance">Why RN Insurance</h2>
+  <ul>
+    <li><i></i><span data-ar="٨ سنوات من الخبرة في سوق التأمين.">8 years of experience in the insurance market.</span></li>
+    <li><i></i><span data-ar="متابعة شخصية من مستشار واحد يعرف ملفك.">Personal follow-up from one consultant who knows your file.</span></li>
+    <li><i></i><span data-ar="شرح واضح للخيارات بالعربية والإنجليزية.">Clear explanation of your options in Arabic and English.</span></li>
+  </ul>
+  <p class="area" data-ar="أعمل في الشمال: من جبيل إلى البترون وطرابلس والكورة وزغرتا.">I work across North Lebanon, from Jbeil to Batroun, Tripoli, Koura and Zgharta.</p>
+  <ol class="steps">
+    <li><b>1</b><span data-ar="تخبرني بما تحتاجه عبر واتساب.">You tell me what you need on WhatsApp.</span></li>
+    <li><b>2</b><span data-ar="أشرح لك الخيارات والباقات المتاحة.">I explain the options and plans available.</span></li>
+    <li><b>3</b><span data-ar="تختار وأتابع معك حتى النهاية.">You choose and I follow up with you.</span></li>
+  </ol>
+</div><div class="colR" id="quote">
+  <h2 data-ar="اطلب عرض سعر">Ask for a quote</h2>
+  <p class="sub" data-ar="اكتب اسمك واختر نوع التأمين، ثم افتح واتساب لإرسال الطلب مباشرة.">Enter your name and choose the insurance type, then open WhatsApp to send the request straight to me.</p>
+  <div class="form">
+    <label for="q-name"><span data-ar="الاسم">Name</span>
+      <input id="q-name" type="text" autocomplete="name" placeholder="" data-ar-placeholder="اسمك الكامل">
+    </label>
+    <label for="q-type"><span data-ar="نوع التأمين">Insurance type</span>
+      <select id="q-type">
+        <option value="Medical" data-ar="صحي">Medical</option>
+        <option value="Travel" data-ar="سفر">Travel</option>
+        <option value="Property" data-ar="ممتلكات">Property</option>
+        <option value="Motor" data-ar="سيارات">Motor</option>
+        <option value="Life" data-ar="حياة">Life</option>
+        <option value="Expat" data-ar="مغتربين">Expat</option>
+        <option value="Workmen" data-ar="إصابات عمل">Workmen</option>
+        <option value="School liability" data-ar="مسؤولية المدارس">School liability</option>
+        <option value="Marine cargo" data-ar="بضائع بحرية">Marine cargo</option>
+      </select>
+    </label>
+    <a class="btn gold" id="wa-quote" href="https://wa.me/96181789761" target="_blank" rel="noopener" data-ar="إرسال الطلب عبر واتساب">Send request on WhatsApp</a>
+    <p class="hint" data-ar="يفتح واتساب برسالة جاهزة. لا يتم حفظ أي معلومات على هذه الصفحة.">This opens WhatsApp with a ready message. Nothing you type is saved on this page.</p>
+  </div>
+</div></div></div>
+</section>
+
+<section id='medical'>
+<style>
+.mplans .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.mplans .tabs button{background:transparent;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}
+.mplans .tabs button[aria-pressed='true']{background:var(--gold);color:#1a1405}
+.mplans .tabs button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.mtwrap{direction:ltr;overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+.mt{width:100%;border-collapse:collapse;font-size:14px}
+.mt th,.mt td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+.mt thead th{color:var(--gold2);font-family:var(--display);font-size:20px;background:var(--bg2)}
+.mt .grp td{background:#1c160a;color:var(--gold2);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:12px}
+.mt td:first-child{color:var(--muted);min-width:170px;max-width:240px}
+.mt.all td:not(:first-child),.mt.all th:not(:first-child){min-width:210px}
+.mnote{margin-top:14px;color:var(--muted);font-size:13px}
+#xnote p{margin:0 0 8px}
+.garages{margin-top:40px}
+.garages h3{font-size:30px;color:var(--gold2);margin-bottom:6px}
+#g-dist{background:var(--bg);color:var(--ink);border:1px solid var(--gold);border-radius:999px;padding:11px 18px;font:inherit;font-weight:700;margin-bottom:16px}
+#gt td.tel{direction:ltr;unicode-bidi:embed;white-space:nowrap}
+[dir='rtl'] #gt td.tel{text-align:right}
+
+[dir='rtl'] .mtwrap{direction:rtl}
+[dir='rtl'] .mt th,[dir='rtl'] .mt td{text-align:right}
+[dir='rtl'] .mt thead th{font-family:'Cairo',sans-serif;font-size:18px}
+.mact{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px}
+.mact .btn.line{order:2}
+#medical,#motor,#expat,#travel{display:none}
+#medical.open,#motor.open,#expat.open,#travel.open{display:block}
+.more{display:inline-block;margin-top:12px;color:var(--gold2);font-weight:700;text-decoration:underline;font-size:14px}
+</style>
+<div class='sec mplans'><div class='wrap'>
+  <h2 data-ar='الباقات الطبية'>Medical plans</h2>
+  <p class='sub' data-ar='اختر الباقة لترى التغطية بالتفصيل، أو قارن بين الثلاث.'>Choose a plan to see its coverage in detail, or compare all three.</p>
+  <div class='tabs' role='group' aria-label='Plan'>
+    <button type='button' data-p='A' aria-pressed='true' data-ar='الباقة A'>Plan A</button>
+    <button type='button' data-p='B' aria-pressed='false' data-ar='الباقة B'>Plan B</button>
+    <button type='button' data-p='S' aria-pressed='false' data-ar='الباقة S'>Plan S</button>
+    <button type='button' data-p='All' aria-pressed='false' data-ar='مقارنة الكل'>Compare all</button>
+  </div>
+  <div class='mtwrap'><table class='mt' id='mt'></table></div>
+  <div class='mact'><button type='button' class='btn line' data-close='medical' data-ar='إخفاء الباقات'>Hide plans</button><a class='btn gold' id='wa-plan' href='https://wa.me/96181789761' target='_blank' rel='noopener' data-ar='اسأل عن هذه الباقة عبر واتساب'>Ask about this plan on WhatsApp</a></div>
+  <p class='mnote' data-ar='ملخص للمنافع. الشروط النهائية موجودة في وثيقة التأمين.'>Summary of benefits. The final terms are in the policy document.</p>
+</div></div>
+</section>
+
+<section id='motor'>
+<style>
+.mtabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.mtabs button{background:transparent;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}
+.mtabs button[aria-pressed='true']{background:var(--gold);color:#1a1405}
+.mtabs button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.mt td{white-space:pre-line}
+</style>
+<div class='sec'><div class='wrap'>
+  <h2 data-ar='باقات تأمين السيارات'>Motor plans</h2>
+  <p class='sub' data-ar='اختر الباقة لترى التغطية بالتفصيل، أو قارن بين الباقتين.'>Choose a plan to see its coverage in detail, or compare both.</p>
+  <div class='mtabs' role='group' aria-label='Motor plan'>
+    <button type='button' data-q='BP' aria-pressed='true'>Basic Plus</button>
+    <button type='button' data-q='ADV' aria-pressed='false'>Advanced</button>
+    <button type='button' data-q='All' aria-pressed='false' data-ar='مقارنة الكل'>Compare all</button>
+  </div>
+  <div class='mtwrap'><table class='mt' id='mt2'></table></div>
+  <div class='mact'><button type='button' class='btn line' data-close='motor' data-ar='إخفاء الباقات'>Hide plans</button><a class='btn gold' id='wa-motor' href='https://wa.me/96181789761' target='_blank' rel='noopener' data-ar='اسأل عن هذه الباقة عبر واتساب'>Ask about this plan on WhatsApp</a></div>
+  <p class='mnote' data-ar='ملخص للمنافع. الشروط النهائية موجودة في وثيقة التأمين.'>Summary of benefits. The final terms are in the policy document.</p>
+  <div class='garages'>
+    <h3 data-ar='كراجات الوكالة'>Agency Garages</h3>
+    <p class='sub' data-ar='اختر المنطقة لترى الكراجات المتعاقد معها.'>Choose a district to see the contracted garages.</p>
+    <select id='g-dist' aria-label='District'></select>
+    <div class='mtwrap'><table class='mt' id='gt'></table></div>
+  </div>
+</div></div>
+</section>
+
+<section id='expat'>
+<div class='sec'><div class='wrap'>
+  <h2 data-ar='باقات تأمين المغتربين'>Expat plans</h2>
+  <p class='sub' data-ar='اختر الباقة لترى التغطية بالتفصيل، أو قارن بين الثلاث.'>Choose a plan to see its coverage in detail, or compare all three.</p>
+  <div class='mtabs' role='group' aria-label='Expat plan'>
+    <button type='button' data-x='1' aria-pressed='true' data-ar='أساسية'>Basic</button>
+    <button type='button' data-x='2' aria-pressed='false' data-ar='متقدمة'>Advanced</button>
+    <button type='button' data-x='3' aria-pressed='false' data-ar='كاملة'>Complete</button>
+    <button type='button' data-x='All' aria-pressed='false' data-ar='مقارنة الكل'>Compare all</button>
+  </div>
+  <div class='mtwrap'><table class='mt' id='mt3'></table></div>
+  <div class='mact'><button type='button' class='btn line' data-close='expat' data-ar='إخفاء الباقات'>Hide plans</button><a class='btn gold' id='wa-expat' href='https://wa.me/96181789761' target='_blank' rel='noopener' data-ar='اسأل عن هذه الباقة عبر واتساب'>Ask about this plan on WhatsApp</a></div>
+  <div class='mnote' id='xnote'></div>
+</div></div>
+</section>
+
+<section id='travel'>
+<div class='sec'><div class='wrap'>
+  <h2 data-ar='منافع تأمين السفر'>Travel benefits</h2>
+  <p class='sub' data-ar='المبالغ المؤمَّنة لكل شخص ولكل فترة تغطية.'>Sums insured are per person and per period of cover.</p>
+  <div class='mtwrap'><table class='mt' id='mt4'></table></div>
+  <div class='mact'><button type='button' class='btn line' data-close='travel' data-ar='إخفاء المنافع'>Hide benefits</button><a class='btn gold' href='https://wa.me/96181789761?text=Hello%20RN%20Insurance%2C%20I%20would%20like%20details%20about%20Travel%20insurance.' target='_blank' rel='noopener' data-ar='اسأل عن تأمين السفر عبر واتساب'>Ask about Travel insurance on WhatsApp</a></div>
+</div></div>
+</section>
+
+
+
+
+<section id="contact">
+<style>
+.contact .list{display:grid;gap:12px;max-width:420px}
+.contact .row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:12px 0;flex-wrap:wrap}
+.contact .row span:first-child{color:var(--muted)}
+.contact .row b,.contact .row a{direction:ltr;unicode-bidi:embed;font-weight:500}
+.contact a{color:var(--gold2)}
+</style>
+<div class="sec contact"><div class="wrap">
+  <h2 data-ar="تواصل معي">Contact</h2>
+  <p class="sub" data-ar="الرد عادة عبر واتساب هو الأسرع." >WhatsApp is usually the fastest way to reach me.</p>
+  <div class="list">
+    <div class="row"><span data-ar="الهاتف / واتساب">Phone / WhatsApp</span><b>+961 81 789 761</b></div>
+    <div class="row"><span data-ar="البريد الإلكتروني">Email</span><b>rninsurancee@gmail.com</b></div>
+    <div class="row"><span>Instagram</span><a href="https://www.instagram.com/rn.insurance" target="_blank" rel="noopener">@rn.insurance</a></div>
+    <div class="row"><span>Facebook</span><a href="https://www.facebook.com/share/1A5H3xczQe/" target="_blank" rel="noopener">RN Insurance</a></div>
+  </div>
+</div></div>
+</section>
+
+</main>
+
+<footer>
+<style>
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px;text-align:center}
+</style>
+<div class="wrap"><span data-ar="© 2026 RN Insurance. جميع الحقوق محفوظة.">© 2026 RN Insurance. All rights reserved.</span></div>
+</footer>
+
+<script>
+(function(){
+  var NUM="96181789761";
+  var root=document.documentElement;
+  var nodes=document.querySelectorAll("[data-ar]");
+  var phs=document.querySelectorAll("[data-ar-placeholder]");
+  nodes.forEach(function(n){n.dataset.en=n.textContent});
+  phs.forEach(function(n){n.dataset.enPh=n.getAttribute("placeholder")||"Your full name"});
+  phs.forEach(function(n){n.setAttribute("placeholder",n.dataset.enPh)});
+  var lang="en";
+  function setLang(l){
+    lang=l;
+    root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+    nodes.forEach(function(n){var t=l==="ar"?n.dataset.ar:n.dataset.en;if(t)n.textContent=t});
+    phs.forEach(function(n){n.setAttribute("placeholder",l==="ar"?n.dataset.arPlaceholder:n.dataset.enPh)});
+    document.getElementById("l-en").setAttribute("aria-pressed",l==="en");
+    document.getElementById("l-ar").setAttribute("aria-pressed",l==="ar");
+    buildLinks();
+  }
+  function buildLinks(){
+    var name=document.getElementById("q-name").value.trim();
+    var type=document.getElementById("q-type").value;
+    var msg="Hello RN Insurance, I would like a quote for "+type+" insurance."+(name?" My name is "+name+".":"");
+    document.getElementById("wa-quote").href="https://wa.me/"+NUM+"?text="+encodeURIComponent(msg);
+  }
+  document.getElementById("l-en").addEventListener("click",function(){setLang("en")});
+  document.getElementById("l-ar").addEventListener("click",function(){setLang("ar")});
+  document.getElementById("q-name").addEventListener("input",buildLinks);
+  document.getElementById("q-type").addEventListener("change",buildLinks);
+  buildLinks();
+})();
+</script>
+<script>
+(function(){
+  var same=function(l,v){return [l,v,v,v]};
+  var ab=function(l,v,s){return [l,v,v,s]};
+  var d3=function(l,a,b,s){return [l,a,b,s]};
+  var W9='Covered (waiting period 9 months)';
+  var INJ='100% coverage up to 2 injections per year';
+  var R=[
+    ['h','General'],
+    d3('Territorial scope','Lebanon. Worldwide coverage as direct billing according to benchmark tariffs of the insurer','Lebanon','Lebanon'),
+    same('Maximum age of entry','65 years old'),
+    ['h','In-patient benefits'],
+    ab('Coverage ceiling','Unlimited / GC lifetime (up to 720 days)','Up to USD 150,000 per insured per year / GC lifetime (up to 720 days)'),
+    same('Emergency room','Unlimited'),
+    ['h','Out-patient benefits'],
+    ab('Out-patient coverage','Unlimited','85% coverage up to USD 3,500 per insured per year'),
+    same('Gastroscopy and colonoscopy',W9),
+    same('Mental and psychiatric test','Up to USD 1,000'),
+    d3('Genetic tests','Up to USD 1,500','Up to USD 1,500','Up to USD 500'),
+    same('Pet scan',W9),
+    same('VCT 64',W9),
+    same('Polysomnography','Covered once per membership in specific network (waiting period 9 months)'),
+    ab('Intravitreal injections',INJ,'Not covered'),
+    ab('Guided lumbar and cervical injections',INJ,'Not covered'),
+    ab('Guided intra-articular injections',INJ,'Not covered'),
+    ab('Physiotherapy and osteopathy','Up to 20 sessions per case','Up to 20 physiotherapy or 4 osteopathy sessions per case'),
+    same('Dental built-in cover','Free dental consultation, one dental scaling and 50% reduction on composite and endodontics charges within specific network'),
+    same('Dental additional rider','50% discount on all dental services performed within specific network up to USD 1,500'),
+    same('Pre-marital tests','Basic pre-marital tests are covered provided that both future spouses are insured with the insurer'),
+    ab('Critical illness','USD 5,000 for the policy holder covering pancreatic cancer or brain cancer','Not covered'),
+    ab('Family doctor visits','Up to 4 free medical consultations','Up to 4 free medical consultations subject to an additional premium'),
+    same('Travel insurance for 7 days, including repatriation of mortal remains (up to age 69)','Up to USD 65,000 for the policy holder'),
+    d3('Morgue expenses','Up to USD 2,000','Up to USD 2,000','Up to USD 500'),
+    same('Accidental death (insureds below 65 years old)','Up to USD 10,000 for the policy holder, subject to an additional premium'),
+    ['h','Maternity benefits (subject to husband enrollment)'],
+    same('Normal or Caesarean delivery','Covered after 10 months of enrollment'),
+    same('Ultrasound','3 ultrasounds (+1 morphological ultrasound)'),
+    same('Amniocentesis','Covered'),
+    same('Double test','Covered'),
+    same('Triple test','Covered'),
+    same('Congenital cases for newborn','25 congenital anomalies are covered'),
+    d3('Other congenital anomalies (newborn)','Up to USD 7,500','Up to USD 7,500','Up to USD 5,000'),
+    ab('Post-natal exams','Covered','Up to USD 100'),
+    same('Incubator and nursery','From day 0 up to USD 20,000 per delivery'),
+    same('Male circumcision','Covered at birth'),
+    same('Epidural','Covered for normal delivery only'),
+    same('Newborn baby','Free of charge until the natural expiry date of the ongoing policy'),
+    ['h','Other coverages'],
+    d3('Network','Open network','Open network','Excluding Clemenceau Medical Center, Hotel Dieu De France and Bellevue Medical Center'),
+    d3('Cancer diseases including chemotherapy and radiotherapy','Covered','Covered','Up to USD 150,000 - USD 50,000 chemotherapy and radiotherapy'),
+    d3('Immunotherapy treatments','Covered','Covered','Up to USD 10,000, deducted from the chemotherapy and radiotherapy annual ceiling for cancer cases'),
+    d3('Cardiovascular diseases','Covered','Covered','Up to USD 150,000'),
+    same('Vascular stents','Up to USD 15,000'),
+    same('Epidemic / pandemic','In-hospital coverage up to USD 15,000'),
+    ab('Prostheses','Up to USD 30,000','Up to USD 15,000, increased by USD 5,000 for traumatic injuries'),
+    same('Epilepsy','Covered'),
+    same('Rehabilitation for covered cases','Up to USD 2,000'),
+    ab('Bariatric surgery','Up to USD 4,000 (waiting period 2 years) per membership','Up to USD 2,000 (waiting period 2 years) per membership'),
+    d3('Multiple sclerosis','Covered','Covered','Up to USD 500'),
+    d3('Alzheimer and Parkinson','Up to USD 2,500','Up to USD 2,500','Up to USD 1,000'),
+    ab('Breast reconstruction surgery (following covered mastectomy)','Up to USD 5,000 per membership','Up to USD 1,500 per membership'),
+    ab('Organ and bone marrow transplantation','Up to USD 50,000 per membership','Up to USD 10,000 per membership'),
+    ab('Human papillomavirus (HPV)','100% coverage','Not covered'),
+    d3('Infertility treatments','Up to USD 2,000','Up to USD 2,000','Up to USD 1,000'),
+    same('Blood transfusion','100% coverage for red blood cells and plasma. Platelets up to 4 units.'),
+    same('Parental accommodation','For children aged 16 years old and below'),
+    d3('Congenital anomalies for insureds','Up to USD 7,500','Up to USD 7,500','Up to USD 1,500'),
+    same('Dialysis','Acute renal failure and associated dialysis sessions, up to a maximum of 3 sessions, only for the first related hospitalization'),
+    same('Asthma, congenital allergy, prostate, cataract and glaucoma, varicoses, articular and spinal pathologies, carpal tunnel syndrome, electromyogram and osteodensitometry','Up to 59 years: covered after 1 year. 60 years and above: covered after 2 years'),
+    ab('Clinical procedure','Covered on reimbursement','Not covered'),
+    same('Palliative care','Covered up to 5 days hospitalization')
+  ];
+  var AR={
+    'Coverage':'التغطية',
+    'General':'عام',
+    'In-patient benefits':'منافع الاستشفاء',
+    'Out-patient benefits':'منافع العيادات الخارجية',
+    'Maternity benefits (subject to husband enrollment)':'منافع الأمومة (بشرط تسجيل الزوج)',
+    'Other coverages':'تغطيات أخرى',
+    'Territorial scope':'النطاق الجغرافي',
+    'Maximum age of entry':'الحد الأقصى لسن الاشتراك',
+    'Coverage ceiling':'سقف التغطية',
+    'Emergency room':'غرفة الطوارئ',
+    'Out-patient coverage':'تغطية العيادات الخارجية',
+    'Gastroscopy and colonoscopy':'تنظير المعدة والقولون',
+    'Mental and psychiatric test':'الفحوصات النفسية والعقلية',
+    'Genetic tests':'الفحوصات الجينية',
+    'Pet scan':'التصوير المقطعي بالإصدار البوزيتروني (PET Scan)',
+    'Polysomnography':'تخطيط النوم',
+    'Intravitreal injections':'الحقن داخل الجسم الزجاجي للعين',
+    'Guided lumbar and cervical injections':'الحقن الموجهة في أسفل الظهر والرقبة',
+    'Guided intra-articular injections':'الحقن الموجهة داخل المفصل',
+    'Physiotherapy and osteopathy':'العلاج الفيزيائي وتقويم العظام',
+    'Dental built-in cover':'التغطية السنية المدمجة',
+    'Dental additional rider':'ملحق التغطية السنية الإضافي',
+    'Pre-marital tests':'فحوصات ما قبل الزواج',
+    'Critical illness':'الأمراض الخطيرة',
+    'Family doctor visits':'زيارات طبيب العائلة',
+    'Travel insurance for 7 days, including repatriation of mortal remains (up to age 69)':'تأمين السفر لمدة 7 أيام، ويشمل نقل الجثمان (حتى سن 69)',
+    'Morgue expenses':'مصاريف المشرحة',
+    'Accidental death (insureds below 65 years old)':'الوفاة بسبب حادث (للمؤمَّن عليهم دون 65 سنة)',
+    'Normal or Caesarean delivery':'الولادة الطبيعية أو القيصرية',
+    'Ultrasound':'الفحص بالموجات فوق الصوتية',
+    'Amniocentesis':'بزل السلى',
+    'Double test':'الفحص المزدوج',
+    'Triple test':'الفحص الثلاثي',
+    'Congenital cases for newborn':'الحالات الخلقية للمولود',
+    'Other congenital anomalies (newborn)':'تشوهات خلقية أخرى (المولود)',
+    'Post-natal exams':'فحوصات ما بعد الولادة',
+    'Incubator and nursery':'الحاضنة والعناية بالمولود',
+    'Male circumcision':'ختان الذكور',
+    'Epidural':'الإبرة فوق الجافية (الإيبيدورال)',
+    'Newborn baby':'المولود الجديد',
+    'Network':'الشبكة الطبية',
+    'Cancer diseases including chemotherapy and radiotherapy':'أمراض السرطان، بما فيها العلاج الكيميائي والإشعاعي',
+    'Immunotherapy treatments':'العلاج المناعي',
+    'Cardiovascular diseases':'أمراض القلب والأوعية الدموية',
+    'Vascular stents':'الدعامات الوعائية',
+    'Epidemic / pandemic':'الأوبئة / الجوائح',
+    'Prostheses':'الأطراف والأجهزة التعويضية',
+    'Epilepsy':'الصرع',
+    'Rehabilitation for covered cases':'إعادة التأهيل للحالات المغطاة',
+    'Bariatric surgery':'جراحة السمنة',
+    'Multiple sclerosis':'التصلب اللويحي المتعدد',
+    'Alzheimer and Parkinson':'ألزهايمر وباركنسون',
+    'Breast reconstruction surgery (following covered mastectomy)':'جراحة إعادة بناء الثدي (بعد استئصال مغطى)',
+    'Organ and bone marrow transplantation':'زراعة الأعضاء ونخاع العظم',
+    'Human papillomavirus (HPV)':'فيروس الورم الحليمي البشري (HPV)',
+    'Infertility treatments':'علاجات العقم',
+    'Blood transfusion':'نقل الدم',
+    'Parental accommodation':'إقامة أحد الوالدين',
+    'Congenital anomalies for insureds':'التشوهات الخلقية للمؤمَّن عليهم',
+    'Dialysis':'غسيل الكلى',
+    'Asthma, congenital allergy, prostate, cataract and glaucoma, varicoses, articular and spinal pathologies, carpal tunnel syndrome, electromyogram and osteodensitometry':'الربو، الحساسية الخلقية، البروستات، الساد (الكتاراكت) والزرق (الغلوكوما)، دوالي الأوردة، أمراض المفاصل والعمود الفقري، متلازمة النفق الرسغي، تخطيط كهربية العضل وقياس كثافة العظام',
+    'Clinical procedure':'الإجراءات السريرية',
+    'Palliative care':'الرعاية التلطيفية',
+    'Lebanon':'لبنان',
+    'Lebanon. Worldwide coverage as direct billing according to benchmark tariffs of the insurer':'لبنان. تغطية عالمية بالفوترة المباشرة وفق التعرفة المرجعية لدى شركة التأمين',
+    '65 years old':'65 سنة',
+    'Unlimited / GC lifetime (up to 720 days)':'غير محدود / سقف مدى الحياة GC (حتى 720 يومًا)',
+    'Up to USD 150,000 per insured per year / GC lifetime (up to 720 days)':'حتى 150,000 دولار أمريكي للمؤمَّن عليه سنويًا / سقف مدى الحياة GC (حتى 720 يومًا)',
+    'Unlimited':'غير محدود',
+    '85% coverage up to USD 3,500 per insured per year':'تغطية 85% حتى 3,500 دولار أمريكي للمؤمَّن عليه سنويًا',
+    'Covered (waiting period 9 months)':'مغطى (فترة انتظار 9 أشهر)',
+    'Up to USD 1,000':'حتى 1,000 دولار أمريكي',
+    'Up to USD 1,500':'حتى 1,500 دولار أمريكي',
+    'Up to USD 500':'حتى 500 دولار أمريكي',
+    'Covered once per membership in specific network (waiting period 9 months)':'مغطى مرة واحدة لكل عضوية ضمن شبكة محددة (فترة انتظار 9 أشهر)',
+    '100% coverage up to 2 injections per year':'تغطية 100% حتى حقنتين سنويًا',
+    'Not covered':'غير مغطى',
+    'Up to 20 sessions per case':'حتى 20 جلسة لكل حالة',
+    'Up to 20 physiotherapy or 4 osteopathy sessions per case':'حتى 20 جلسة علاج فيزيائي أو 4 جلسات تقويم عظام لكل حالة',
+    'Free dental consultation, one dental scaling and 50% reduction on composite and endodontics charges within specific network':'استشارة أسنان مجانية، وتنظيف أسنان واحد، وتخفيض 50% على الحشوات التجميلية وعلاج العصب ضمن شبكة محددة',
+    '50% discount on all dental services performed within specific network up to USD 1,500':'خصم 50% على جميع الخدمات السنية ضمن شبكة محددة حتى 1,500 دولار أمريكي',
+    'Basic pre-marital tests are covered provided that both future spouses are insured with the insurer':'تغطى فحوصات ما قبل الزواج الأساسية بشرط أن يكون الزوجان المستقبليان مؤمَّنين لدى شركة التأمين',
+    'USD 5,000 for the policy holder covering pancreatic cancer or brain cancer':'5,000 دولار أمريكي لحامل البوليصة تغطي سرطان البنكرياس أو سرطان الدماغ',
+    'Up to 4 free medical consultations':'حتى 4 استشارات طبية مجانية',
+    'Up to 4 free medical consultations subject to an additional premium':'حتى 4 استشارات طبية مجانية مقابل قسط إضافي',
+    'Up to USD 65,000 for the policy holder':'حتى 65,000 دولار أمريكي لحامل البوليصة',
+    'Up to USD 2,000':'حتى 2,000 دولار أمريكي',
+    'Up to USD 10,000 for the policy holder, subject to an additional premium':'حتى 10,000 دولار أمريكي لحامل البوليصة، مقابل قسط إضافي',
+    'Covered after 10 months of enrollment':'مغطاة بعد 10 أشهر من التسجيل',
+    '3 ultrasounds (+1 morphological ultrasound)':'3 فحوصات بالموجات فوق الصوتية (+1 فحص مورفولوجي)',
+    'Covered':'مغطى',
+    '25 congenital anomalies are covered':'يتم تغطية 25 تشوهًا خلقيًا',
+    'Up to USD 7,500':'حتى 7,500 دولار أمريكي',
+    'Up to USD 5,000':'حتى 5,000 دولار أمريكي',
+    'Up to USD 100':'حتى 100 دولار أمريكي',
+    'From day 0 up to USD 20,000 per delivery':'من اليوم الأول حتى 20,000 دولار أمريكي لكل ولادة',
+    'Covered at birth':'مغطى عند الولادة',
+    'Covered for normal delivery only':'مغطى للولادة الطبيعية فقط',
+    'Free of charge until the natural expiry date of the ongoing policy':'مجاني حتى تاريخ الانتهاء الطبيعي للبوليصة السارية',
+    'Open network':'شبكة مفتوحة',
+    'Excluding Clemenceau Medical Center, Hotel Dieu De France and Bellevue Medical Center':'باستثناء مركز كليمنصو الطبي ومستشفى أوتيل ديو دو فرانس ومركز بلفو الطبي',
+    'Up to USD 150,000 - USD 50,000 chemotherapy and radiotherapy':'حتى 150,000 دولار أمريكي - 50,000 دولار أمريكي للعلاج الكيميائي والإشعاعي',
+    'Up to USD 10,000, deducted from the chemotherapy and radiotherapy annual ceiling for cancer cases':'حتى 10,000 دولار أمريكي، تُخصم من السقف السنوي للعلاج الكيميائي والإشعاعي لحالات السرطان',
+    'Up to USD 150,000':'حتى 150,000 دولار أمريكي',
+    'Up to USD 15,000':'حتى 15,000 دولار أمريكي',
+    'In-hospital coverage up to USD 15,000':'تغطية داخل المستشفى حتى 15,000 دولار أمريكي',
+    'Up to USD 30,000':'حتى 30,000 دولار أمريكي',
+    'Up to USD 15,000, increased by USD 5,000 for traumatic injuries':'حتى 15,000 دولار أمريكي، تزداد 5,000 دولار أمريكي للإصابات الرضحية',
+    'Up to USD 4,000 (waiting period 2 years) per membership':'حتى 4,000 دولار أمريكي (فترة انتظار سنتان) لكل عضوية',
+    'Up to USD 2,000 (waiting period 2 years) per membership':'حتى 2,000 دولار أمريكي (فترة انتظار سنتان) لكل عضوية',
+    'Up to USD 2,500':'حتى 2,500 دولار أمريكي',
+    'Up to USD 5,000 per membership':'حتى 5,000 دولار أمريكي لكل عضوية',
+    'Up to USD 1,500 per membership':'حتى 1,500 دولار أمريكي لكل عضوية',
+    'Up to USD 50,000 per membership':'حتى 50,000 دولار أمريكي لكل عضوية',
+    'Up to USD 10,000 per membership':'حتى 10,000 دولار أمريكي لكل عضوية',
+    '100% coverage':'تغطية 100%',
+    '100% coverage for red blood cells and plasma. Platelets up to 4 units.':'تغطية 100% لكريات الدم الحمراء والبلازما. الصفائح الدموية حتى 4 وحدات.',
+    'For children aged 16 years old and below':'للأطفال بعمر 16 سنة وما دون',
+    'Acute renal failure and associated dialysis sessions, up to a maximum of 3 sessions, only for the first related hospitalization':'الفشل الكلوي الحاد وجلسات الغسيل المرتبطة به، بحد أقصى 3 جلسات، فقط لأول دخول مستشفى مرتبط به',
+    'Up to 59 years: covered after 1 year. 60 years and above: covered after 2 years':'حتى عمر 59 سنة: مغطى بعد سنة واحدة. 60 سنة وما فوق: مغطى بعد سنتين',
+    'Covered on reimbursement':'مغطى بالتعويض',
+    'Covered up to 5 days hospitalization':'مغطى حتى 5 أيام استشفاء'
+  };
+  function isAr(){return document.documentElement.lang==='ar'}
+  function T(s){return isAr()&&AR[s]?AR[s]:s}
+  var cur='A';
+  var idx={A:1,B:2,S:3};
+  function render(){
+    var t=document.getElementById('mt');
+    t.innerHTML='';
+    var cols=cur==='All'?[1,2,3]:[idx[cur]];
+    var names=['','A','B','S'];
+    t.className='mt'+(cur==='All'?' all':'');
+    var hr=t.createTHead().insertRow();
+    var th=document.createElement('th');th.textContent=T('Coverage');hr.appendChild(th);
+    cols.forEach(function(c){var x=document.createElement('th');x.textContent=(isAr()?'الباقة ':'Plan ')+names[c];hr.appendChild(x)});
+    var tb=t.createTBody();
+    R.forEach(function(r){
+      var tr=tb.insertRow();
+      if(r[0]==='h'){tr.className='grp';var td=tr.insertCell();td.colSpan=cols.length+1;td.textContent=T(r[1]);return}
+      tr.insertCell().textContent=T(r[0]);
+      cols.forEach(function(c){tr.insertCell().textContent=T(r[c])});
+    });
+    var msg=cur==='All'?'Hello RN Insurance, I would like to compare Medical Plans A, B and S.':'Hello RN Insurance, I would like details about Medical Plan '+cur+'.';
+    document.getElementById('wa-plan').href='https://wa.me/96181789761?text='+encodeURIComponent(msg);
+    document.querySelectorAll('.mplans .tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===cur?'true':'false')});
+  }
+  document.querySelectorAll('.mplans .tabs button').forEach(function(b){
+    b.addEventListener('click',function(){cur=b.dataset.p;render()});
+  });
+  document.getElementById('l-en').addEventListener('click',render);
+  document.getElementById('l-ar').addEventListener('click',render);
+  render();
+})();
+</script>
+<script>
+(function(){
+  var same=function(l,v){return [l,v,v]};
+  var d=function(l,a,b){return [l,a,b]};
+  var REF='Covered in the event of an accident, subject to prior approval by the Company';
+  var CMV='Current market value of the vehicle';
+  var CMV10='Current market value of the vehicle with 10% deductible';
+  var HB='Up to 50% of the declared value of the vehicle, per case and in the aggregate';
+  var HA='Up to the declared value of the vehicle, per case and in the aggregate';
+  var ROAD='Mechanical failure: 3 times per year / unlimited distance\nAccident: unlimited times per year / unlimited distance\nCrane use: unlimited distance and times';
+  var TRV='Up to 7 days, limited to USD 65,000, applicable only to the policyholder';
+  var VIP='• Taxi service: convenient transport whenever you need it.\n• Unlimited towing and mechanical assistance: peace of mind on the road.\n• On-site support: professional staff ready to assist.\n• Replacement vehicle: stay mobile while your car is being serviced.\n• Accident assistance: vehicle delivered from home to home after an accident.';
+  var R=[
+    d('Third party liability: material damages','USD 1,000,000/per case and in the aggregate','USD 2,000,000/per case and in the aggregate'),
+    same('Own damage',CMV),
+    d('Fire',CMV10,CMV),
+    d('Total loss due to own damage and fire',CMV10,CMV),
+    d('Theft and hold-up',CMV10,CMV),
+    d('Third party liability for material damages due to fire','USD 500,000/per case and in the aggregate','USD 1,000,000/per case and in the aggregate'),
+    d('Partial theft','10% of the value of the vehicle, up to a maximum of USD 5,000 per case and in the aggregate','25% of the value of the vehicle, up to a maximum of USD 10,000 per case and in the aggregate'),
+    d('Death, PTD and PPD for driver and passengers (family members)','USD 15,000/per person and USD 45,000 in the aggregate','USD 30,000/per person and USD 75,000 in the aggregate'),
+    d('Medical expenses for driver and passengers (family members)','USD 5,000/per person and USD 30,000 in the aggregate','USD 10,000/per person and USD 50,000 in the aggregate'),
+    d('Registration fees in case of total loss','Up to 7.5% of the value of the vehicle at the time of the accident','Up to 10% of the value of the vehicle at the time of the accident'),
+    d('Replacement car in case of repair','Up to USD 25 per day for vehicles valued below USD 15,000, USD 35 per day for vehicles valued between USD 15,001 and USD 25,000, USD 50 per day for vehicles valued between USD 25,001 and USD 50,000, and USD 75 per day for vehicles valued at USD 50,001 and above, with a maximum coverage period of 10 days per claim and in the aggregate - deductible of the first 3 days of repairs','Up to USD 35 per day for vehicles valued below USD 15,000, USD 50 per day for vehicles valued between USD 15,001 and USD 25,000, USD 75 per day for vehicles valued between USD 25,001 and USD 50,000, and USD 100 per day for vehicles valued at USD 50,001 and above, with a maximum coverage period of 10 days per claim and 20 in the aggregate - deductible of the first day of repairs'),
+    d('Replacement car in case of total loss','A flat amount of USD 350 for vehicles valued below USD 25,000 and USD 500 for vehicles valued at USD 25,000 and above','A flat amount of USD 1,000'),
+    d('Hail, storm, tempest and flood',HB,HA),
+    d('Strikes, riots and civil commotions (SRCC)',HB,HA),
+    d('Earthquake',HB,HA),
+    d('Personal belongings','Up to USD 250 per claim and in the aggregate in the event of a collision, provided the vehicle is non-drivable','Up to USD 500 per claim and in the aggregate in the event of a collision, provided the vehicle is non-drivable'),
+    d('Scratching and denting','Up to a maximum of USD 100 during the first year of insurance, increasing to USD 400 starting from the first renewal','3.5% of the car value per claim up to a maximum of USD 1,000 in the aggregate'),
+    d('Litigation fees','N/A','Up to USD 5,000 per claim and in the aggregate'),
+    same('Vinyl, paint protection film (PPF) or any similar wraps or textures',REF),
+    same('Upgraded / added accessories',REF),
+    same('Matt paint',REF),
+    d('Depreciation on spare parts for vehicles with no dealer repair','For vehicles with a year of make 2023 and above, no depreciation is applicable on new spare parts in the event that used parts are not available in the local market. A depreciation rate of 5% per year shall be applied on new spare parts, subject to a maximum total depreciation of 50%.','No depreciation shall be applied during the first three (3) years from the year of manufacture. A 15% depreciation shall apply in the fourth (4th) year, and a 20% depreciation shall apply in the fifth (5th) year.'),
+    d('Agency repair / no depreciation on new spare parts','N/A','No depreciation shall be applied during the first three (3) years from the year of manufacture. For the fourth (4th) and fifth (5th) years, no depreciation shall be applied on new spare parts if used parts are not available in the local market; otherwise, a 15% depreciation shall apply in the fourth (4th) year and a 20% depreciation in the fifth (5th) year. No depreciation will apply to new spare parts if original or aftermarket parts are unavailable, subject to an overpremium to be determined by the Company.'),
+    same('Free road assistance 24/7, lifter / crane included',ROAD),
+    same('Travel insurance',TRV),
+    d('Additional third parties bodily injury cover','USD 100,000 per claim and in the aggregate, only if a standalone bodily injury contract is issued','USD 200,000 per claim and in the aggregate, only if a standalone bodily injury contract is issued'),
+    same('Valet parking and car wash','Covered'),
+    d('Taxi in case of towing following accident (including mechanical failure)','Not covered','Up to USD 100'),
+    d('Car locks replacement','Not covered','For vehicles valued at USD 50,001 and above only, covers 50% of the value of the lock in case of lost or broken car lock, up to USD 250'),
+    same('VIP services',VIP)
+  ];
+  var AR={
+    'Benefit':'المنفعة',
+    'Third party liability: material damages':'المسؤولية تجاه الغير: الأضرار المادية',
+    'Own damage':'الأضرار الذاتية (أضرار السيارة)',
+    'Fire':'الحريق',
+    'Total loss due to own damage and fire':'الخسارة الكلية بسبب الأضرار الذاتية والحريق',
+    'Theft and hold-up':'السرقة والسطو المسلح',
+    'Third party liability for material damages due to fire':'المسؤولية تجاه الغير عن الأضرار المادية الناتجة عن الحريق',
+    'Partial theft':'السرقة الجزئية',
+    'Death, PTD and PPD for driver and passengers (family members)':'الوفاة والعجز الكلي والجزئي الدائم للسائق والركاب (أفراد العائلة)',
+    'Medical expenses for driver and passengers (family members)':'المصاريف الطبية للسائق والركاب (أفراد العائلة)',
+    'Registration fees in case of total loss':'رسوم التسجيل في حال الخسارة الكلية',
+    'Replacement car in case of repair':'سيارة بديلة أثناء التصليح',
+    'Replacement car in case of total loss':'سيارة بديلة في حال الخسارة الكلية',
+    'Hail, storm, tempest and flood':'البَرَد والعواصف والفيضانات',
+    'Strikes, riots and civil commotions (SRCC)':'الإضرابات والشغب والاضطرابات المدنية (SRCC)',
+    'Earthquake':'الزلازل',
+    'Personal belongings':'الأغراض الشخصية',
+    'Scratching and denting':'الخدوش والطعجات',
+    'Litigation fees':'الرسوم القانونية والتقاضي',
+    'Vinyl, paint protection film (PPF) or any similar wraps or textures':'الفينيل وفيلم حماية الطلاء (PPF) أو أي أغلفة أو ملمسات مشابهة',
+    'Upgraded / added accessories':'الملحقات المحسّنة / المضافة',
+    'Matt paint':'الطلاء المطفي (مات)',
+    'Depreciation on spare parts for vehicles with no dealer repair':'استهلاك قطع الغيار للسيارات التي لا تُصلَّح لدى الوكيل',
+    'Agency repair / no depreciation on new spare parts':'التصليح لدى الوكالة / بدون استهلاك على قطع الغيار الجديدة',
+    'Free road assistance 24/7, lifter / crane included':'المساعدة على الطريق مجانًا 24/7، مع الرافعة / الونش',
+    'Travel insurance':'تأمين السفر',
+    'Additional third parties bodily injury cover':'تغطية إضافية للإصابات الجسدية للغير',
+    'Valet parking and car wash':'خدمة صف السيارة (فاليه) وغسيل السيارة',
+    'Taxi in case of towing following accident (including mechanical failure)':'سيارة أجرة عند سحب السيارة بعد حادث (بما فيه العطل الميكانيكي)',
+    'Car locks replacement':'تبديل أقفال السيارة',
+    'VIP services':'خدمات VIP',
+    'USD 1,000,000/per case and in the aggregate':'1,000,000 دولار أمريكي لكل حالة وفي المجموع',
+    'USD 2,000,000/per case and in the aggregate':'2,000,000 دولار أمريكي لكل حالة وفي المجموع',
+    'USD 500,000/per case and in the aggregate':'500,000 دولار أمريكي لكل حالة وفي المجموع',
+    '10% of the value of the vehicle, up to a maximum of USD 5,000 per case and in the aggregate':'10% من قيمة السيارة، بحد أقصى 5,000 دولار أمريكي لكل حالة وفي المجموع',
+    '25% of the value of the vehicle, up to a maximum of USD 10,000 per case and in the aggregate':'25% من قيمة السيارة، بحد أقصى 10,000 دولار أمريكي لكل حالة وفي المجموع',
+    'USD 15,000/per person and USD 45,000 in the aggregate':'15,000 دولار أمريكي للشخص الواحد و45,000 دولار أمريكي في المجموع',
+    'USD 30,000/per person and USD 75,000 in the aggregate':'30,000 دولار أمريكي للشخص الواحد و75,000 دولار أمريكي في المجموع',
+    'USD 5,000/per person and USD 30,000 in the aggregate':'5,000 دولار أمريكي للشخص الواحد و30,000 دولار أمريكي في المجموع',
+    'USD 10,000/per person and USD 50,000 in the aggregate':'10,000 دولار أمريكي للشخص الواحد و50,000 دولار أمريكي في المجموع',
+    'Up to 7.5% of the value of the vehicle at the time of the accident':'حتى 7.5% من قيمة السيارة وقت الحادث',
+    'Up to 10% of the value of the vehicle at the time of the accident':'حتى 10% من قيمة السيارة وقت الحادث',
+    'Up to USD 25 per day for vehicles valued below USD 15,000, USD 35 per day for vehicles valued between USD 15,001 and USD 25,000, USD 50 per day for vehicles valued between USD 25,001 and USD 50,000, and USD 75 per day for vehicles valued at USD 50,001 and above, with a maximum coverage period of 10 days per claim and in the aggregate - deductible of the first 3 days of repairs':'حتى 25 دولارًا أمريكيًا يوميًا للسيارات التي تقل قيمتها عن 15,000 دولار أمريكي، و35 دولارًا يوميًا للسيارات التي تتراوح قيمتها بين 15,001 و25,000 دولار أمريكي، و50 دولارًا يوميًا للسيارات التي تتراوح قيمتها بين 25,001 و50,000 دولار أمريكي، و75 دولارًا يوميًا للسيارات التي تبلغ قيمتها 50,001 دولار أمريكي وما فوق، بحد أقصى 10 أيام لكل مطالبة وفي المجموع، مع تحمّل أول 3 أيام من التصليح',
+    'Up to USD 35 per day for vehicles valued below USD 15,000, USD 50 per day for vehicles valued between USD 15,001 and USD 25,000, USD 75 per day for vehicles valued between USD 25,001 and USD 50,000, and USD 100 per day for vehicles valued at USD 50,001 and above, with a maximum coverage period of 10 days per claim and 20 in the aggregate - deductible of the first day of repairs':'حتى 35 دولارًا أمريكيًا يوميًا للسيارات التي تقل قيمتها عن 15,000 دولار أمريكي، و50 دولارًا يوميًا للسيارات التي تتراوح قيمتها بين 15,001 و25,000 دولار أمريكي، و75 دولارًا يوميًا للسيارات التي تتراوح قيمتها بين 25,001 و50,000 دولار أمريكي، و100 دولار يوميًا للسيارات التي تبلغ قيمتها 50,001 دولار أمريكي وما فوق، بحد أقصى 10 أيام لكل مطالبة و20 يومًا في المجموع، مع تحمّل أول يوم من التصليح',
+    'A flat amount of USD 350 for vehicles valued below USD 25,000 and USD 500 for vehicles valued at USD 25,000 and above':'مبلغ ثابت قدره 350 دولارًا أمريكيًا للسيارات التي تقل قيمتها عن 25,000 دولار أمريكي و500 دولار أمريكي للسيارات التي تبلغ قيمتها 25,000 دولار أمريكي وما فوق',
+    'A flat amount of USD 1,000':'مبلغ ثابت قدره 1,000 دولار أمريكي',
+    'Up to USD 250 per claim and in the aggregate in the event of a collision, provided the vehicle is non-drivable':'حتى 250 دولارًا أمريكيًا لكل مطالبة وفي المجموع في حال التصادم، بشرط أن تكون السيارة غير صالحة للقيادة',
+    'Up to USD 500 per claim and in the aggregate in the event of a collision, provided the vehicle is non-drivable':'حتى 500 دولار أمريكي لكل مطالبة وفي المجموع في حال التصادم، بشرط أن تكون السيارة غير صالحة للقيادة',
+    'Up to a maximum of USD 100 during the first year of insurance, increasing to USD 400 starting from the first renewal':'بحد أقصى 100 دولار أمريكي خلال السنة الأولى من التأمين، ترتفع إلى 400 دولار أمريكي ابتداءً من أول تجديد',
+    '3.5% of the car value per claim up to a maximum of USD 1,000 in the aggregate':'3.5% من قيمة السيارة لكل مطالبة بحد أقصى 1,000 دولار أمريكي في المجموع',
+    'N/A':'غير متوفر',
+    'Up to USD 5,000 per claim and in the aggregate':'حتى 5,000 دولار أمريكي لكل مطالبة وفي المجموع',
+    'For vehicles with a year of make 2023 and above, no depreciation is applicable on new spare parts in the event that used parts are not available in the local market. A depreciation rate of 5% per year shall be applied on new spare parts, subject to a maximum total depreciation of 50%.':'للسيارات التي يعود موديلها إلى سنة 2023 وما فوق، لا يُطبَّق استهلاك على قطع الغيار الجديدة في حال عدم توفر قطع مستعملة في السوق المحلية. يُطبَّق معدل استهلاك 5% سنويًا على قطع الغيار الجديدة، بحد أقصى إجمالي للاستهلاك 50%.',
+    'No depreciation shall be applied during the first three (3) years from the year of manufacture. A 15% depreciation shall apply in the fourth (4th) year, and a 20% depreciation shall apply in the fifth (5th) year.':'لا يُطبَّق أي استهلاك خلال السنوات الثلاث الأولى من سنة الصنع. يُطبَّق استهلاك 15% في السنة الرابعة، واستهلاك 20% في السنة الخامسة.',
+    'No depreciation shall be applied during the first three (3) years from the year of manufacture. For the fourth (4th) and fifth (5th) years, no depreciation shall be applied on new spare parts if used parts are not available in the local market; otherwise, a 15% depreciation shall apply in the fourth (4th) year and a 20% depreciation in the fifth (5th) year. No depreciation will apply to new spare parts if original or aftermarket parts are unavailable, subject to an overpremium to be determined by the Company.':'لا يُطبَّق أي استهلاك خلال السنوات الثلاث الأولى من سنة الصنع. في السنتين الرابعة والخامسة، لا يُطبَّق استهلاك على قطع الغيار الجديدة إذا لم تتوفر قطع مستعملة في السوق المحلية؛ وإلا يُطبَّق استهلاك 15% في السنة الرابعة و20% في السنة الخامسة. لا يُطبَّق أي استهلاك على قطع الغيار الجديدة إذا لم تتوفر قطع أصلية أو بديلة، مقابل قسط إضافي تحدده الشركة.',
+    'USD 100,000 per claim and in the aggregate, only if a standalone bodily injury contract is issued':'100,000 دولار أمريكي لكل مطالبة وفي المجموع، فقط في حال إصدار عقد إصابات جسدية مستقل',
+    'USD 200,000 per claim and in the aggregate, only if a standalone bodily injury contract is issued':'200,000 دولار أمريكي لكل مطالبة وفي المجموع، فقط في حال إصدار عقد إصابات جسدية مستقل',
+    'Covered':'مغطى',
+    'Not covered':'غير مغطى',
+    'Up to USD 100':'حتى 100 دولار أمريكي',
+    'For vehicles valued at USD 50,001 and above only, covers 50% of the value of the lock in case of lost or broken car lock, up to USD 250':'للسيارات التي تبلغ قيمتها 50,001 دولار أمريكي وما فوق فقط: تغطية 50% من قيمة القفل في حال فقدانه أو كسره، بحد أقصى 250 دولارًا أمريكيًا'
+  };
+  AR[CMV]='القيمة السوقية الحالية للسيارة';
+  AR[CMV10]='القيمة السوقية الحالية للسيارة مع تحمّل 10%';
+  AR[HB]='حتى 50% من القيمة المصرّح بها للسيارة، لكل حالة وفي المجموع';
+  AR[HA]='حتى القيمة المصرّح بها للسيارة، لكل حالة وفي المجموع';
+  AR[REF]='مغطى في حال وقوع حادث، بشرط موافقة الشركة المسبقة';
+  AR[ROAD]='العطل الميكانيكي: 3 مرات في السنة / مسافة غير محدودة\nالحادث: عدد مرات غير محدود في السنة / مسافة غير محدودة\nاستخدام الرافعة: مسافة وعدد مرات غير محدودين';
+  AR[TRV]='حتى 7 أيام، بحد أقصى 65,000 دولار أمريكي، ويسري على حامل البوليصة فقط';
+  AR[VIP]='• خدمة سيارة أجرة: تنقّل مريح متى احتجت إليه.\n• سحب ومساعدة ميكانيكية غير محدودة: راحة بال على الطريق.\n• دعم في الموقع: فريق محترف جاهز للمساعدة.\n• سيارة بديلة: تبقى متنقلاً أثناء صيانة سيارتك.\n• مساعدة عند الحادث: تسليم السيارة من المنزل إلى المنزل بعد الحادث.';
+  function isAr(){return document.documentElement.lang==='ar'}
+  function T(s){return isAr()&&AR[s]?AR[s]:s}
+  var cur='BP';
+  var idx={BP:1,ADV:2};
+  var names=['','Basic Plus','Advanced'];
+  function render(){
+    var t=document.getElementById('mt2');
+    t.innerHTML='';
+    var cols=cur==='All'?[1,2]:[idx[cur]];
+    t.className='mt'+(cur==='All'?' all':'');
+    var hr=t.createTHead().insertRow();
+    var th=document.createElement('th');th.textContent=T('Benefit');hr.appendChild(th);
+    cols.forEach(function(c){var x=document.createElement('th');x.textContent=names[c];hr.appendChild(x)});
+    var tb=t.createTBody();
+    R.forEach(function(r){
+      var tr=tb.insertRow();
+      tr.insertCell().textContent=T(r[0]);
+      cols.forEach(function(c){tr.insertCell().textContent=T(r[c])});
+    });
+    var msg=cur==='All'?'Hello RN Insurance, I would like to compare the Motor plans Basic Plus and Advanced.':'Hello RN Insurance, I would like details about the Motor plan '+names[idx[cur]]+'.';
+    document.getElementById('wa-motor').href='https://wa.me/96181789761?text='+encodeURIComponent(msg);
+    document.querySelectorAll('.mtabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.q===cur?'true':'false')});
+  }
+  document.querySelectorAll('.mtabs button').forEach(function(b){
+    b.addEventListener('click',function(){cur=b.dataset.q;render()});
+  });
+  document.getElementById('l-en').addEventListener('click',render);
+  document.getElementById('l-ar').addEventListener('click',render);
+  render();
+})();
+</script>
+<script>
+(function(){
+  var G='\u0001';
+  var R=[
+    [G+'Benefits'],
+    ['Emergency medical expenses','$23,000','$35,000','$35,000'],
+    ['Accidental death / repatriation','$8,000','$10,000','$10,000'],
+    ['Permanent total disability','$10,000','$12,000','$12,000'],
+    ['Permanent partial disability','$10,000','$12,000','$12,000'],
+    ['Out-patient benefit','1 Lab Exam (100%)','First Lab Exam (100%)\n& 2 Out Transactions (85%)','First Lab Exam (100%)\n& 2 Out Transactions (85%)'],
+    ['Runaway','N/A','N/A','$1,000'],
+    ['Mental illness','N/A','N/A','$1,000'],
+    [G+'Premium'],
+    ['Age','18 - 65 y.o','18 - 65 y.o','18 - 65 y.o'],
+    ['Tariff: Female','$70','$110','$150'],
+    ['Tariff: Male','$100','$140','Ask me']
+  ];
+  var AR={'Benefits':'المنافع','Premium':'القسط','Benefit':'المنفعة','Emergency medical expenses':'مصاريف الطوارئ الطبية','Accidental death / repatriation':'الوفاة الناتجة عن حادث / إعادة الجثمان إلى الوطن','Permanent total disability':'العجز الكلي الدائم','Permanent partial disability':'العجز الجزئي الدائم','Out-patient benefit':'منفعة العيادات الخارجية','1 Lab Exam (100%)':'فحص مخبري واحد (100%)','First Lab Exam (100%)\n& 2 Out Transactions (85%)':'أول فحص مخبري (100%)\nومعاملتان خارجيتان (85%)','Runaway':'الهروب','Mental illness':'الأمراض النفسية','N/A':'غير متوفر','Age':'العمر','18 - 65 y.o':'18 - 65 سنة','Tariff: Female':'التعرفة: أنثى','Tariff: Male':'التعرفة: ذكر','Ask me':'اسألني'};
+  var names=['','Basic','Advanced','Complete'];
+  var NAR=['','أساسية','متقدمة','كاملة'];
+  function isAr(){return document.documentElement.lang==='ar'}
+  function T(s){return isAr()&&AR[s]?AR[s]:s}
+  var cur='1';
+  function render(){
+    var t=document.getElementById('mt3');t.innerHTML='';
+    var cols=cur==='All'?[1,2,3]:[+cur];
+    t.className='mt'+(cur==='All'?' all':'');
+    var hr=t.createTHead().insertRow();
+    var th=document.createElement('th');th.textContent=T('Benefit');hr.appendChild(th);
+    cols.forEach(function(c){var x=document.createElement('th');x.textContent=isAr()?NAR[c]:names[c];hr.appendChild(x)});
+    var tb=t.createTBody();
+    R.forEach(function(r){
+      var tr=tb.insertRow();
+      if(r[0].charAt(0)===G){tr.className='grp';var c=tr.insertCell();c.colSpan=cols.length+1;c.textContent=T(r[0].slice(1));return}
+      tr.insertCell().textContent=T(r[0]);
+      cols.forEach(function(c){tr.insertCell().textContent=T(r[c])});
+    });
+    var msg=cur==='All'?'Hello RN Insurance, I would like to compare the Expat plans Basic, Advanced and Complete.':'Hello RN Insurance, I would like details about the Expat plan '+names[+cur]+'.';
+    document.getElementById('wa-expat').href='https://wa.me/96181789761?text='+encodeURIComponent(msg);
+    document.querySelectorAll('.mtabs button[data-x]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.x===cur?'true':'false')});
+    document.getElementById('xnote').innerHTML=isAr()
+      ?'<p>المستفيد من البوليصة في حالة العجز الدائم الكلي و/أو الجزئي هو المؤمَّن عليه نفسه.</p><p>في حالة الوفاة، المستفيدون هم الورثة الشرعيون بشرط أن تكون صلة قرابتهم بالمؤمَّن عليه حتى الدرجة الثانية، وإلا فالمستفيدون هم الورثة الشرعيون كلٌّ بنسبة حصته في الإرث.</p><p>يحق للمؤمَّن عليه سنويًا في أحد المختبرات المتعاقد معها: فحص مخبري واحد (100%) للباقة الأساسية، وأول فحص مخبري (100%) ومعاملتان خارجيتان (85%) للباقتين المتقدمة والكاملة.</p>'
+      :'<p>The beneficiary of the policy in case of total and/or partial permanent disability is the insured himself.</p><p>In case of death, the policy beneficiaries are the legal heirs, provided they are related to the insured up to the second degree. Otherwise, the beneficiaries are the legal heirs each in proportion to his inheritance share.</p><p>The insured is entitled per year, in any of the contracted laboratories, to: one lab exam (100%) for the Basic plan; the first lab exam (100%) and two out transactions (85%) for the Advanced and Complete plans.</p>';
+  }
+  document.querySelectorAll('.mtabs button[data-x]').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.x;render()})});
+  document.getElementById('l-en').addEventListener('click',render);
+  document.getElementById('l-ar').addEventListener('click',render);
+  render();
+})();
+</script>
+<script>
+(function(){
+  var G=[["SIMON ABI RACHED", "Baabda", "Hazmieh", "Peter Abi Rached", "71 884 804"], ["MND", "Alley", "Choueifat", "Mohamad Nasr El Din", "03 811 384"], ["AUTO VIPER", "Alley", "Khalde", "Hala", "03 021 515 - 76 605 157"], ["ANTOINE YOUSSEF", "Beirut", "Adliye", "Antoine Youssef", "03 629 901"], ["PANDA", "Beirut", "Tarik el Jdideh", "Hassan el Jamil", "70 009 774"], ["SAIID WALID AL ACHI", "Beirut", "Sekiat El Janzir", "Hala", "03 021 515 - 76 605 157"], ["TAYOUNEH AUTO ZONE", "Beirut", "Tayouneh", "Nasser Sbeity", "01 395 002 - 70 050 2023"], ["WALID MANSOUR", "Jabal", "Damour", "Walid Manousr", "03 451 686"], ["WISSAM BEAINI", "Jabal", "Chouf", "Wissam Beaini", "03 356 133"], ["ANVERS", "Kesrwan", "Zouk mosbeh", "Caren Khalil", "09 910 149 - 03 290 294"], ["CENTURY MOTOR", "Kesrwan", "Jbeil", "Ihab", "81 560 255 - 01 886 222 ext 192"], ["CHARBEL ZGHEIB", "Kesrwan", "Halat", "Charbel Zgheib", "76 327 688"], ["MARIO AZAR", "Kesrwan", "Ghazir", "Mario Azar", "03 120 220"], ["HANI HADDAD", "Kesrwan", "Zouk mosbeh", "Hani Haddad", "71 656 521"], ["KHALIFEH", "Kesrwan", "Jounieh", "Carl Khalifeh", "71 500 118"], ["LOOP", "Matn", "Nahr el mot", "Marie-Rose", "01 888 928 - 03 853 555"], ["NEW WORKS", "Matn", "Bouchrieh", "Raffi", "03 327 760"], ["CENTURY MOTOR", "Matn", "Zalka", "Rawad", "81 675 053"], ["ABOU ADAL (VOLVO)", "Matn", "Dora", "Ralph Asmar", "01 889 333"], ["ROY ATALLAH", "Matn", "Dekwaneh", "Roy Attalah", "03 952 924"], ["ANTOINE FARHAT", "Matn", "Mazraat Yachoua", "Antoine Farhat", "961 3 835 011"], ["MOSTAPHA NACHAR", "North", "Tripoli", "Mostapha Nachar", "78 888 835"], ["ETIEN CHAHLA", "North", "Zgharta", "Etien Chahla", "70 200 257"], ["BAIDOUN", "South", "Tyr", "Siham", "71 106 007"], ["AUTO BALLOUZ", "South", "Saida", "Hussein Ballouz", "70 197 005"], ["ALI CHREIM", "South", "Nabatieh", "Ali Chreim", "03 218 316"], ["BUMC- ZAHLE", "Zahle", "Zahle", "Elie Assaf", "08 931 173"], ["MICHEL KHOURY", "Zahle", "Zahle", "Michel Khoury", "03 671 607"]];
+  var DAR={All:'كل المناطق',Baabda:'بعبدا',Alley:'عاليه',Beirut:'بيروت',Jabal:'جبل لبنان',Kesrwan:'كسروان',Matn:'المتن',North:'الشمال',South:'الجنوب',Zahle:'زحلة'};
+  var order=['All','Baabda','Alley','Beirut','Jabal','Kesrwan','Matn','North','South','Zahle'];
+  var H={en:['Garage','District','Address','Contact person','Telephone'],ar:['اسم الكراج','المنطقة','العنوان','الشخص المسؤول','الهاتف']};
+  var sel=document.getElementById('g-dist'),cur='All';
+  function ar(){return document.documentElement.lang==='ar'}
+  function render(){
+    sel.innerHTML='';
+    order.forEach(function(d){var o=document.createElement('option');o.value=d;o.textContent=d==='All'?(ar()?DAR.All:'All districts'):(ar()?DAR[d]:d);if(d===cur)o.selected=true;sel.appendChild(o)});
+    var t=document.getElementById('gt');t.innerHTML='';
+    var hr=t.createTHead().insertRow();
+    H[ar()?'ar':'en'].forEach(function(x){var th=document.createElement('th');th.textContent=x;hr.appendChild(th)});
+    var tb=t.createTBody();
+    G.forEach(function(r){
+      if(cur!=='All'&&r[1]!==cur)return;
+      var tr=tb.insertRow();
+      r.forEach(function(v,i){var c=tr.insertCell();c.textContent=(i===1&&ar())?DAR[v]:v;if(i===4)c.className='tel'});
+    });
+  }
+  sel.addEventListener('change',function(){cur=sel.value;render()});
+  document.getElementById('l-en').addEventListener('click',render);
+  document.getElementById('l-ar').addEventListener('click',render);
+  render();
+})();
+</script>
+<script>
+(function(){
+  var R=[["Emergency Medical Expenses", "مصاريف الطوارئ الطبية", "Up to $100,000", "0"], ["Hospitalization expenses due to COVID-19 (excluding USA, Canada, Japan & Australia)", "مصاريف الاستشفاء بسبب كوفيد-19 (باستثناء الولايات المتحدة وكندا واليابان وأستراليا)", "Up to $35,000", "0"], ["Emergency Medical Evacuation & repatriation", "الإخلاء الطبي الطارئ والإعادة إلى الوطن", "Real Cost", "0"], ["Repatriation of Mortal remains", "إعادة الجثمان إلى الوطن", "Real Cost", "0"], ["Repatriation of Mortal remains due to COVID-19 (excluding USA, Canada, Japan & Australia)", "إعادة الجثمان إلى الوطن بسبب كوفيد-19 (باستثناء الولايات المتحدة وكندا واليابان وأستراليا)", "Up to $15,000", "0"], ["Emergency Dental Coverage", "تغطية طوارئ الأسنان", "Up to $600", "$60"], ["Flight Cancelation", "إلغاء الرحلة الجوية", "Up to $200", "6 hours"], ["Loss of baggage", "فقدان الأمتعة", "Up to $1,000", "$25"], ["Delay of baggage", "تأخر الأمتعة", "Up to $300", "12 hours"], ["Trip cancellation (up to 70 years of age)", "إلغاء الرحلة (حتى عمر 70 سنة)", "Up to $5,000", "$75"], ["Trip curtailment (up to 70 years of age)", "قطع الرحلة (حتى عمر 70 سنة)", "Up to $500", "$75"], ["Loss of Passport", "فقدان جواز السفر", "Up to $200", "0"], ["Personal Accident - Death due to accident only (Common Carrier)", "الحوادث الشخصية: الوفاة الناتجة عن حادث فقط (وسيلة نقل عامة)", "Up to $10,000", "0"], ["Personal Liability", "المسؤولية الشخصية", "Up to $20,000", "$200"], ["Winter Sports", "الرياضات الشتوية", "Up to $5,000", "0"], ["Mugging - Loss of Credit Card", "السطو: فقدان بطاقة الائتمان", "Up to $200 each", "0"]];
+  var AR={"Up to": "حتى", "Real Cost": "التكلفة الفعلية", "6 hours": "6 ساعات", "12 hours": "12 ساعة", "Up to $200 each": "حتى 200$ لكل بطاقة"};
+  function ar(){return document.documentElement.lang==='ar'}
+  function T(s){return ar()&&AR[s]?AR[s]:s}
+  function render(){
+    var t=document.getElementById('mt4');t.innerHTML='';
+    var hr=t.createTHead().insertRow();
+    (ar()?['المنفعة','المبلغ المؤمَّن','التحمّل']:['Benefit','Sum insured','Excess']).forEach(function(x){var th=document.createElement('th');th.textContent=x;hr.appendChild(th)});
+    var tb=t.createTBody();
+    R.forEach(function(r){
+      var tr=tb.insertRow();
+      tr.insertCell().textContent=ar()?r[1]:r[0];
+      [r[2],r[3]].forEach(function(v){var s=v;if(ar()){s=AR[v]||v.replace(/^Up to /,'حتى ')}tr.insertCell().textContent=s});
+    });
+  }
+  document.getElementById('l-en').addEventListener('click',render);
+  document.getElementById('l-ar').addEventListener('click',render);
+  render();
+})();
+</script>
+<script>
+(function(){
+  var secs={medical:document.getElementById('medical'),motor:document.getElementById('motor'),expat:document.getElementById('expat'),travel:document.getElementById('travel')};
+  function show(id){
+    Object.keys(secs).forEach(function(k){secs[k].classList.toggle('open',k===id)});
+    secs[id].scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function hide(){
+    Object.keys(secs).forEach(function(k){secs[k].classList.remove('open')});
+    document.getElementById('services').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  document.querySelectorAll('a.more').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();show(a.getAttribute('href').slice(1))});
+  });
+  document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',hide)});
+  var hh=location.hash.slice(1);
+  if(secs[hh])show(hh);
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
